@@ -27,9 +27,9 @@ export type ChristmasContent = {
 
 export const christmasContent: ChristmasContent = {
   // ---------- PET ----------
-  // To use your own picture: put it in public/christmas/ (for example pet.png)
-  // and change this to "/christmas/pet.png". A PNG with no background looks best.
-  petImage: "/christmas/pet.svg",
+  // To change the picture: put a new one in public/christmas/ (for example pet2.png)
+  // and change this to "/christmas/pet2.png". A PNG with no background looks best.
+  petImage: "/christmas/pet.png",
   petLines: [
     "Merry Christmas, Saisai!",
     "Did you open your gifts yet?",
