@@ -26,6 +26,7 @@
   --animate-sleigh: sleigh 38s linear infinite;
   --animate-invite: invite 2.2s ease-in-out infinite;
   --animate-wave: wave-arm 0.35s ease-in-out 6 alternate;
+  --animate-pet-wave: pet-wave 2.4s ease-in-out;
   --animate-tip: tip-hat 1.6s ease-in-out;
 
   --animate-turn: turn-phone 2.8s ease-in-out infinite;
@@ -39,6 +40,7 @@
   @keyframes sleigh { 0% { transform: translate(-40vw, 5vh); } 18% { transform: translate(35vw, -2vh); } 36%, 100% { transform: translate(115vw, 4vh); } }
   @keyframes invite { 50% { transform: scale(1.12); } }
   @keyframes wave-arm { from { transform: rotate(0); } to { transform: rotate(-28deg); } }
+  @keyframes pet-wave { 0%, 100% { transform: rotate(0); } 18%, 42%, 66% { transform: rotate(142deg); } 30%, 54%, 78% { transform: rotate(108deg); } }
   @keyframes tip-hat { 30%, 65% { transform: translate(14px, -26px) rotate(22deg); } }
 }
 

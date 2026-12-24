@@ -27,14 +27,26 @@ function useLines(lines: string[], greet: boolean, nudge = 0) {
   return { text, taps: said, talk: () => { setSaid((n) => n + 1); setTalking(true); } };
 }
 
+// pet.png is also cut into two layers, so the arm can swing from the shoulder.
+const LAYERED = '/christmas/pet.png';
+
 export function StreakPet({ image, lines, nudge }: { image: string; lines: string[]; nudge: number }) {
   const { text, taps, talk } = useLines(lines, true, nudge);
+  const [wavedOn, setWavedOn] = useState(0);
+  const wave = () => { setWavedOn(taps + 1); talk(); };
   return (
     <div className="relative w-[min(92px,11.5dvh)] sm:w-[clamp(92px,15vw,200px)] short:w-[min(15vw,25dvh)]">
       {text && <Bubble text={text} side="left" />}
-      <button type="button" onClick={talk} aria-label="Say hi to the pet" className="block w-full rounded-3xl">
+      <button type="button" onClick={wave} aria-label="Say hi to the pet" className="block w-full rounded-3xl">
         <span key={taps} className="animate-hop block">
-          <img src={image} alt="Our streak pet" className="animate-bobbing block w-full" draggable={false} />
+          {image === LAYERED ? (
+            <span className="animate-bobbing relative block">
+              <img src="/christmas/pet-arm.png" alt="" className={`absolute inset-0 block w-full ${wavedOn === taps ? 'animate-pet-wave' : ''}`} style={{ transformOrigin: '17.4% 63.6%' }} draggable={false} />
+              <img src="/christmas/pet-body.png" alt="Our streak pet" className="relative block w-full" draggable={false} />
+            </span>
+          ) : (
+            <img src={image} alt="Our streak pet" className="animate-bobbing block w-full" draggable={false} />
+          )}
         </span>
       </button>
     </div>
